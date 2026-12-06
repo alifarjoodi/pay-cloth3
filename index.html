@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تأیید سفارش | فروشگاه پوشاک</title>
+  <meta name="description" content="صفحهٔ تأیید سفارش — سفارش شما ثبت شد؛ تشکر از خرید شما.">
+  <meta name="theme-color" content="#0e1827">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23484bdc'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/Vazirmatn-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    // انیمیشن ورود فقط وقتی اجرا می‌شود که جاوااسکریپت فعال باشد و کاربر «کاهش حرکت» نخواسته باشد.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+    }
+  </script>
+</head>
+<body>
+  <!-- پس‌زمینهٔ تزئینی (اورب‌های شناور با GSAP — port از pay-cloth) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="checkout">
+
+    <header class="checkout__header">
+      <h1 class="checkout__title" data-anim>تأیید</h1>
+      <span class="separator separator--center" aria-hidden="true"><span class="separator-fill"></span><span class="separator-dot"></span></span>
+    </header>
+
+    <!-- نوار مراحل (راست‌به‌چپ) — مرحلهٔ ۴ فعال است و مرحله‌های ۱ تا ۳ انجام شده‌اند -->
+    <nav class="stepper" aria-label="مراحل خرید">
+      <ol class="stepper__list">
+        <li class="step is-done" data-step="1">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-node"><span class="step-circle">۱</span></span>
+          <span class="step-label">سبد خرید</span>
+        </li>
+        <li class="step is-done" data-step="2">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-node"><span class="step-circle">۲</span></span>
+          <span class="step-label">اطلاعات</span>
+        </li>
+        <li class="step is-done" data-step="3">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-node"><span class="step-circle">۳</span></span>
+          <span class="step-label">پرداخت</span>
+        </li>
+        <li class="step is-current" data-step="4" aria-current="step">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-node"><span class="step-circle">۴</span></span>
+          <span class="step-label">تأیید</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- مرحله ۴: تأیید سفارش -->
+    <section class="step-panel" data-step="4" aria-labelledby="success-title">
+      <div class="card" data-slot="card" data-anim>
+        <div class="card-content card-content--center" data-slot="card-content">
+          <div class="success">
+            <div class="success__icon-wrap">
+              <div class="success__icon" aria-hidden="true">
+                <svg viewBox="0 0 52 52" focusable="false">
+                  <circle class="success__circle" cx="26" cy="26" r="24" />
+                  <path class="success__check" d="M14.5 27.5l7.5 7.5 15.5-17" />
+                </svg>
+              </div>
+              <!-- ذرات موفقیت (با GSAP از مرکز تیک به بیرون پخش می‌شوند) -->
+              <div class="particles" aria-hidden="true"></div>
+            </div>
+            <span class="badge badge--success" data-slot="badge" data-anim-item>پرداخت موفق</span>
+            <h2 class="success__title" id="success-title" data-anim-item>سفارش شما ثبت شد</h2>
+            <p class="success__text" data-anim-item>تشکر از خرید شما</p>
+          </div>
+
+          <dl class="summary">
+            <div class="summary__row">
+              <dt>شماره سفارش</dt>
+              <dd id="order-number" dir="ltr">—</dd>
+            </div>
+            <div class="summary__row">
+              <dt>مبلغ کالاها</dt>
+              <dd><b data-count="2480000">۲٬۴۸۰٬۰۰۰</b> <small>تومان</small></dd>
+            </div>
+            <div class="summary__row">
+              <dt>هزینه ارسال</dt>
+              <dd><b data-count="85000">۸۵٬۰۰۰</b> <small>تومان</small></dd>
+            </div>
+            <div class="summary__row summary__row--total">
+              <dt>مبلغ قابل پرداخت</dt>
+              <dd><b data-count="2565000">۲٬۵۶۵٬۰۰۰</b> <small>تومان</small></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="actions">
+        <!-- دکمهٔ برگشت به سبد خرید (shadcn/ui Button — variant: default, size: default)
+             برای رفتن مستقیم به صفحهٔ سبد خرید، روی همین دکمه data-cart-url="cart.html" بگذارید. -->
+        <button class="button button--primary" type="button" id="back-to-cart-btn" data-slot="button" data-variant="default" data-size="default" data-back-to-cart data-anim>
+          <span class="button__sheen" aria-hidden="true"></span>
+          <span class="button__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </span>
+          <span class="button__label">برگشت به سبد خرید</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="sr-only" aria-live="polite">سفارش شما ثبت شد. تشکر از خرید شما.</p>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
